@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Container } from '../ui/Container';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useTranslation } from '../../hooks/useTranslation';
-import logo from '../../imgs/logo.png';
+import logo from '../../imgs/brand/humanaise-horizontal-nopayoff-dark.svg';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -51,11 +51,11 @@ export function Header() {
   };
 
   return (
-    <header className="fixed w-full bg-indigo-950/80 backdrop-blur-xl z-50 border-b border-white/[0.06]">
+    <header className="fixed w-full bg-brand-midnight/80 backdrop-blur-xl z-50 border-b border-white/[0.06]">
       <Container>
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center">
-            <Link to="/"><img src={logo} width="192px" alt="HumanAIse" /></Link>
+            <Link to="/"><img src={logo} width={192} height={55} alt="HumanAIse" /></Link>
           </div>
 
           <nav className="hidden md:flex items-center space-x-8">
@@ -102,7 +102,7 @@ export function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden bg-indigo-950/95 backdrop-blur-xl border-t border-white/[0.06]"
+            className="md:hidden overflow-hidden bg-brand-midnight/95 backdrop-blur-xl border-t border-white/[0.06]"
           >
             <Container>
               <nav className="py-4 space-y-1">

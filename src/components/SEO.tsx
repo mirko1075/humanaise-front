@@ -5,7 +5,8 @@ import { useLanguage } from '../hooks/useLanguage';
 import { LANGUAGES } from '../constants/languages';
 
 const BASE_URL = 'https://humanaise.com';
-const OG_IMAGE = `${BASE_URL}/copertina.jpg`;
+const OG_IMAGE = `${BASE_URL}/og-image.png`;
+const LOGO = `${BASE_URL}/icon-512.png`;
 
 const LOCALE_MAP: Record<string, string> = {
   en: 'en_US',
@@ -70,7 +71,7 @@ export function SEO({
     "@type": "Organization",
     "name": "HumanAIse",
     "url": BASE_URL,
-    "logo": OG_IMAGE,
+    "logo": LOGO,
     "description": seoDescription,
     "sameAs": [
       "https://twitter.com/HumanaiseAI",
@@ -90,7 +91,7 @@ export function SEO({
     "@type": "ProfessionalService",
     "name": "Humanaise",
     "url": BASE_URL,
-    "logo": OG_IMAGE,
+    "logo": LOGO,
     "image": OG_IMAGE,
     "description": "Business process automation for SMEs. Email, document, WhatsApp and workflow automation.",
     "telephone": "+39-353-493-2019",
@@ -178,7 +179,7 @@ export function SEO({
 
       {/* Additional Meta Tags */}
       <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-      <meta name="theme-color" content="#1e40af" />
+      <meta name="theme-color" content="#0B1033" />
       <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
       <meta name="revisit-after" content="7 days" />
       <meta name="geo.region" content="IT-CA" />

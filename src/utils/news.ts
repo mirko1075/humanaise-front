@@ -10,7 +10,7 @@ import type { NewsItem, NewsItemData, NewsTranslation } from '../types/news';
 const RECENT_NEWS_WINDOW_DAYS = 14;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const BASE_URL = 'https://humanaise.com';
-const OG_IMAGE = `${BASE_URL}/copertina.jpg`;
+const LOGO = `${BASE_URL}/icon-512.png`;
 const FALLBACK_LANGUAGES: Record<Language, Language[]> = {
   en: ['en', 'it', 'es', 'fr'],
   it: ['it', 'en', 'es', 'fr'],
@@ -97,7 +97,7 @@ export function getHomepageNewsStructuredData(language: Language) {
     url: BASE_URL,
     logo: {
       '@type': 'ImageObject',
-      url: OG_IMAGE,
+      url: LOGO,
     },
   };
 

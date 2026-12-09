@@ -36,6 +36,7 @@
 - All section components use hash-based anchor navigation (`#about`, `#services`, etc.)
 - Tailwind utility classes only — no CSS modules or styled-components
 - Images optimized at build time via `vite-plugin-image-optimizer`
+- Brand assets (logo, favicons, OG image, `brand.*` Tailwind colors) are copies of the HumanAIse Brand Kit in `humanaise-marketing/brand/`: never edit them here; see `BRAND_ASSETS.md`
 
 ## Deployment
 - **Hosting: Vercel** (since 2026-11-23), team `humanaise`, project `humanaise-front` (`prj_cZqu1HzQYnqLkxN3QnGyipABCN7d`)
