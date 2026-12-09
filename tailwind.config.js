@@ -4,6 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
+        // HumanAIse Brand Kit 2.0.0 (humanaise-marketing/brand). cyan-deep = cyan on light backgrounds.
+        brand: {
+          midnight: '#0B1033',
+          indigo: '#6A5CFF',
+          cyan: '#00D4FF',
+          'cyan-deep': '#0099B8',
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',
