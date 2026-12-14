@@ -8,7 +8,7 @@
 
 const DEFAULT_WEBHOOK = 'https://n8n.humanaise.com/webhook/humanaise-lead-serigrafie';
 export const FORM_NAME = 'serigrafie-analisi';
-export const PRIVACY_VERSION = '2026-12-14';
+export const PRIVACY_VERSION = '2026-12-14-v2';
 const MIN_ELAPSED_MS = 2500;
 
 export const OPTIONS = {

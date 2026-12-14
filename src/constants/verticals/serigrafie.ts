@@ -8,7 +8,7 @@ export const SERIGRAFIE_URL = `https://humanaise.com${SERIGRAFIE_PATH}`;
 
 // Versione dell'informativa mostrata accanto al form: registrata con ogni richiesta.
 // Aggiornarla quando cambia la sezione "Richieste di analisi dal sito" della privacy policy.
-export const PRIVACY_VERSION = '2026-12-14';
+export const PRIVACY_VERSION = '2026-12-14-v2';
 export const FORM_ID = 'serigrafie-analisi';
 
 export const LAVORAZIONI = [

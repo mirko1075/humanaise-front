@@ -42,7 +42,7 @@ n8n: workflow `[HUMANAISE] [TRIGGER] Lead landing serigrafie` (`MARcGADPd645Jkls
 
 ## Mapping HubSpot (portal HumanAIse 149972325)
 
-Nessuna proprietà nuova. Su un contatto esistente si scrivono solo le proprietà vuote; nome e lifecycle non vengono mai sovrascritti.
+Nessuna proprietà nuova. Su un contatto esistente si scrivono solo le proprietà vuote; nome e lifecycle non vengono mai sovrascritti. Se non resta nulla da scrivere il PATCH viene saltato (HubSpot risponde 400 a un PATCH vuoto) e la nota va sul contatto esistente.
 
 | Form | Proprietà HubSpot | Note |
 | --- | --- | --- |
@@ -58,13 +58,13 @@ Nessuna proprietà nuova. Su un contatto esistente si scrivono solo le propriet�
 | (fisso) | `lifecyclestage` = `lead` | nuovi contatti; esistenti solo da vuoto o `subscriber` |
 | lavorazioni, dipendenti, canali, strumenti, criticità, interesse, consenso | nota associata al contatto | testo HTML con escaping |
 
-Azienda: nessuna chiamata dedicata. Si usa l'impostazione HubSpot "crea e associa automaticamente le aziende ai contatti" (deduplica per dominio dell'email). Verificare che sia attiva in Settings → Objects → Companies.
+Azienda: nessuna chiamata dedicata. Si usa l'impostazione HubSpot "crea e associa automaticamente le aziende ai contatti" (deduplica per dominio dell'email). Verificata il 14/12/2026 con il test end-to-end reale: due email dello stesso dominio finiscono in un'unica azienda. Con email personali (gmail e simili) non nasce nessuna azienda.
 
 Consenso marketing: registrato nella nota e nella notifica, **nessuna iscrizione automatica** a liste o tipi di iscrizione.
 
 ## Registro consenso (inviato da Vercel a n8n)
 
-`consent.purpose`, `privacy_ack`, `privacy_version` (2026-12-14), `privacy_url`, `marketing_opt_in`, `marketing_text`, `collected_at`, `source` (URL pagina). Tutto finisce nella nota HubSpot.
+`consent.purpose`, `privacy_ack`, `privacy_version` (2026-12-14-v2), `privacy_url`, `marketing_opt_in`, `marketing_text`, `collected_at`, `source` (URL pagina). Tutto finisce nella nota HubSpot.
 
 ## Configurazione per il go-live
 
@@ -80,6 +80,8 @@ Consenso marketing: registrato nella nota e nella notifica, **nessuna iscrizione
 - `npm run build`: prerender con controllo canonical e title duplicati.
 - Browser (Playwright, preview locale, API stubbata): mobile 390 px e desktop 1440 px senza overflow; tutti i campi con label; CTA hero porta il focus nel form; submit invalido → messaggi accessibili e focus sul primo campo, nessuna chiamata; errore downstream → messaggio d'errore, nessun successo; retry → successo con lo stesso `submission_id`; checkbox marketing non preselezionata; redirect da `/soluzioni/serigrafie` e `/en/soluzioni/serigrafie`.
 - n8n (test con dati simulati, nessuna chiamata a HubSpot o Graph): nuovo contatto, duplicato, contatto esistente senza sovrascritture, errore HubSpot → 502 e riga di errore, payload malformato → 400.
+
+Test end-to-end reale (14/12/2026, credenziale "HubSpot Humanaise Service Key account 2"): nuovo contatto, duplicato, stessa email con campi già pieni, collega sullo stesso dominio. Record di test cancellati da HubSpot e dal registro n8n.
 
 ## Rollback
 
