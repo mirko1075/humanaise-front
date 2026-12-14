@@ -13,6 +13,7 @@
     "generate-robots": "node src/utils/seo/generateRobotsTxt.js"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "chart.js": "^4.4.1",
     "framer-motion": "^12.34.1",
     "lucide-react": "^0.344.0",
