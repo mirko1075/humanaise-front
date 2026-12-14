@@ -6,9 +6,10 @@ interface SectionHeadingProps {
   title: string;
   subtitle?: string;
   theme?: 'light' | 'dark';
+  id?: string; // id of the <h2>, for aria-labelledby on the section
 }
 
-export function SectionHeading({ title, subtitle, theme = 'light' }: SectionHeadingProps) {
+export function SectionHeading({ title, subtitle, theme = 'light', id }: SectionHeadingProps) {
   return (
     <motion.div
       className="text-center mb-8 sm:mb-12"
@@ -17,7 +18,7 @@ export function SectionHeading({ title, subtitle, theme = 'light' }: SectionHead
       whileInView="visible"
       viewport={scrollViewport}
     >
-      <h2 className={`text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 ${
+      <h2 id={id} className={`text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 ${
         theme === 'dark' ? 'text-white' : 'text-gray-900'
       }`}>
         {title}

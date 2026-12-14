@@ -467,6 +467,38 @@ export const fr: Translation = {
         },
       ],
     },
+    sectors: {
+      title: "Cas d'usage par secteur",
+      subtitle: "Quelques exemples de processus que nous pouvons analyser et automatiser avec vous, dans différents secteurs.",
+      inItalian: "(en italien)",
+      items: {
+        serigrafie: {
+          title: "Ateliers de sérigraphie et de broderie",
+          text: "Commandes reçues par email et WhatsApp réunies au même endroit, fiches de fabrication numériques et état des commandes toujours à jour.",
+          linkLabel: "Découvrir l'automatisation pour la sérigraphie et la broderie",
+        },
+        frontDesk: {
+          title: "Accueil pour cabinets et instituts de beauté",
+          text: "Réservations, rappels et réponses aux questions fréquentes sur WhatsApp, le site et par téléphone, même en dehors des horaires.",
+          linkLabel: "Découvrir le voice agent pour les réservations et rendez-vous",
+        },
+        preventivi: {
+          title: "Devis pour artisans et ateliers",
+          text: "Imprimeries, menuiseries, fabricants de fenêtres : de la demande du client au projet de devis, jusqu'au lancement en production.",
+          linkLabel: "Découvrir la gestion automatisée des demandes et des devis",
+        },
+        studiProfessionali: {
+          title: "Cabinets professionnels",
+          text: "Experts-comptables et gestionnaires de paie : collecte des documents des clients, relances et tri des emails.",
+          linkLabel: "Découvrir l'automatisation des emails et des documents",
+        },
+        documentazione: {
+          title: "Assistant pour la documentation interne",
+          text: "Manuels, procédures et FAQ de l'entreprise consultables via un chatbot, pour trouver les réponses sans fouiller dans les fichiers.",
+          linkLabel: "Nous interroger sur l'assistant de documentation",
+        },
+      },
+    },
     useCases: {
       title: "Projets Réels",
       subtitle: "Ce sont des systèmes réels que nous avons construits, accompagnés d'implémentations représentatives qui montrent comment notre approche d'automatisation peut être appliquée dans différents contextes.",

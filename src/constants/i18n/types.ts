@@ -295,6 +295,17 @@ export interface Translation {
         description: string;
       }>;
     };
+    // Home "use cases by sector" cards; links in constants/sectors.ts.
+    sectors: {
+      title: string;
+      subtitle: string;
+      inItalian: string; // appended to the link of an Italian-only page, e.g. "(in Italian)"
+      items: Record<'serigrafie' | 'frontDesk' | 'preventivi' | 'studiProfessionali' | 'documentazione', {
+        title: string;
+        text: string;
+        linkLabel: string;
+      }>;
+    };
     useCases: {
       title: string;
       subtitle: string;
