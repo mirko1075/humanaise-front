@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Send } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { trackEvent } from '../../utils/tracking';
+import { getUtm } from '../../utils/utm';
 import {
   CANALI_ORDINI,
   COPY,
@@ -13,6 +14,20 @@ import {
 } from '../../constants/verticals/serigrafie';
 
 type Errors = Partial<Record<string, string>>;
+
+// The page URL ends up in the HubSpot note as the lead's source. If the visitor moved around the
+// site before submitting, the current URL has lost the campaign parameters: fall back to the UTMs
+// captured on landing (utils/utm.ts, stored for the browser session).
+const pageUrlWithUtm = (): string => {
+  const url = new URL(window.location.href.split('#')[0]);
+  const hasUtm = [...url.searchParams.keys()].some((k) => k.startsWith('utm_'));
+  if (!hasUtm) {
+    Object.entries(getUtm()).forEach(([k, v]) => {
+      if (v) url.searchParams.set(k, v);
+    });
+  }
+  return url.toString();
+};
 
 interface FormState {
   azienda: string;
@@ -119,7 +134,7 @@ export function SerigrafieLeadForm() {
           ...form,
           submission_id: submissionId.current,
           elapsed_ms: Date.now() - startedAt.current,
-          page_url: window.location.href.split('#')[0],
+          page_url: pageUrlWithUtm(),
         }),
       });
       const reply = (await res.json().catch(() => null)) as { ok?: boolean } | null;
