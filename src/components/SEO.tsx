@@ -122,7 +122,9 @@ export function SEO({
       { "@type": "AdministrativeArea", "name": "Sardegna" },
       { "@type": "Country", "name": "Italia" }
     ],
-    "serviceType": [
+    // knowsAbout, not serviceType: serviceType belongs to Service, and on ProfessionalService
+    // the schema.org validator flags every value as an unknown property.
+    "knowsAbout": [
       "AI Automation",
       "Business Process Automation",
       "Email Automation",
