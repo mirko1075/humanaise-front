@@ -3,6 +3,7 @@ import { Hero } from '../components/sections/Hero';
 import { ProblemSection } from '../components/sections/ProblemSection';
 import { VisionSection } from '../components/sections/VisionSection';
 import { Services } from '../components/sections/Services';
+import { SectorsSection } from '../components/sections/SectorsSection';
 import { WhatWeAutomate } from '../components/sections/WhatWeAutomate';
 import { UseCasesSection } from '../components/sections/UseCasesSection';
 import { HowItWorksSection } from '../components/sections/HowItWorksSection';
@@ -28,6 +29,7 @@ export function HomePage() {
       <ProblemSection />
       <VisionSection />
       <Services />
+      <SectorsSection />
       <WhatWeAutomate />
       <UseCasesSection />
       <HowItWorksSection />

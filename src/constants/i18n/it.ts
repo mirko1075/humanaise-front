@@ -468,6 +468,38 @@ export const it: Translation = {
         },
       ],
     },
+    sectors: {
+      title: "Casi d'uso per settore",
+      subtitle: "Alcuni esempi di processi che possiamo analizzare e automatizzare insieme a te, in settori diversi.",
+      inItalian: "",
+      items: {
+        serigrafie: {
+          title: "Serigrafie e ricamifici",
+          text: "Ordini da email e WhatsApp raccolti in un unico punto, schede di lavorazione digitali e stato delle commesse sempre aggiornato.",
+          linkLabel: "Scopri le automazioni per serigrafie e ricamifici",
+        },
+        frontDesk: {
+          title: "Front desk per studi e centri estetici",
+          text: "Prenotazioni, promemoria e risposte alle domande frequenti su WhatsApp, sito e telefono, anche fuori orario.",
+          linkLabel: "Scopri il voice agent per prenotazioni e appuntamenti",
+        },
+        preventivi: {
+          title: "Preventivi per artigiani e laboratori",
+          text: "Tipografie, falegnamerie, serramentisti: dalla richiesta del cliente alla bozza di preventivo, fino all'avvio in produzione.",
+          linkLabel: "Scopri la gestione automatica di richieste e preventivi",
+        },
+        studiProfessionali: {
+          title: "Studi professionali",
+          text: "Commercialisti e consulenti del lavoro: raccolta dei documenti dai clienti, solleciti e smistamento delle email.",
+          linkLabel: "Scopri l'automazione di email e documenti",
+        },
+        documentazione: {
+          title: "Assistente sulla documentazione interna",
+          text: "Manuali, procedure e FAQ aziendali consultabili da un chatbot, per trovare le risposte senza cercare tra i file.",
+          linkLabel: "Chiedici informazioni sull'assistente per la documentazione",
+        },
+      },
+    },
     useCases: {
       title: "Progetti Reali",
       subtitle: "Questi sono sistemi reali che abbiamo costruito, insieme a implementazioni rappresentative che mostrano come il nostro approccio all'automazione può essere applicato in diversi contesti.",

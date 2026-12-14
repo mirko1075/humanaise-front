@@ -460,6 +460,38 @@ export const en: Translation = {
         },
       ],
     },
+    sectors: {
+      title: "Use cases by industry",
+      subtitle: "A few examples of processes we can analyse and automate with you, across different industries.",
+      inItalian: "(in Italian)",
+      items: {
+        serigrafie: {
+          title: "Screen printers and embroiderers",
+          text: "Orders from email and WhatsApp collected in one place, digital job sheets and an always up-to-date order status.",
+          linkLabel: "Discover automation for screen printers and embroiderers",
+        },
+        frontDesk: {
+          title: "Front desk for practices and beauty centres",
+          text: "Bookings, reminders and answers to frequently asked questions on WhatsApp, website and phone, even after hours.",
+          linkLabel: "Discover the voice agent for bookings and appointments",
+        },
+        preventivi: {
+          title: "Quotes for craftsmen and workshops",
+          text: "Print shops, carpenters, window and door makers: from the customer request to the draft quote, all the way to production.",
+          linkLabel: "Discover automated request and quote management",
+        },
+        studiProfessionali: {
+          title: "Professional firms",
+          text: "Accountants and payroll consultants: collecting documents from clients, reminders and email sorting.",
+          linkLabel: "Discover email and document automation",
+        },
+        documentazione: {
+          title: "Internal documentation assistant",
+          text: "Manuals, procedures and company FAQs available through a chatbot, so answers are found without digging through files.",
+          linkLabel: "Ask us about the documentation assistant",
+        },
+      },
+    },
     useCases: {
       title: "Real Projects",
       subtitle: "These are real systems we have built, along with representative implementations that show how our automation approach can be applied in different contexts.",
