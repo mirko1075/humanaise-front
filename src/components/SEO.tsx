@@ -37,6 +37,8 @@ interface SEOProps {
   keywords?: string;
   author?: string;
   ogImage?: string;
+  // Describes ogImage for og:image:alt / twitter:image:alt; only meaningful with a page-specific image.
+  ogImageAlt?: string;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
   // Languages the page really exists in (default: all). A single-language page gets only its own
@@ -51,6 +53,7 @@ export function SEO({
   keywords = 'Making AI feel Human. AI automation, business automation, artificial intelligence, workflow optimization, AI solutions',
   author = 'HumanAIse',
   ogImage,
+  ogImageAlt,
   structuredData,
   noindex = false,
   languages
@@ -166,6 +169,7 @@ export function SEO({
       <meta property="og:title" content={seoTitle} />
       <meta property="og:description" content={seoDescription} />
       <meta property="og:image" content={seoOgImage} />
+      {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
       <meta property="og:locale" content={ogLocale} />
       {alternateLanguages
         .filter((lang) => lang !== language)
@@ -181,6 +185,7 @@ export function SEO({
       <meta name="twitter:title" content={seoTitle} />
       <meta name="twitter:description" content={seoDescription} />
       <meta name="twitter:image" content={seoOgImage} />
+      {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
       {/* Additional Meta Tags */}
       <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />

@@ -10,7 +10,10 @@ interface CtaVariants {
 export const usePageTracking = (page: string, ctaVariants: CtaVariants) => {
   const contactRef = useRef<HTMLDivElement>(null);
   const scrollTracked = useRef(false);
-  const [variant] = useState<'A' | 'B'>(() => getVariant());
+  // Start from 'A' (what the prerendered HTML contains) and switch after mount: reading the
+  // stored variant during render would make hydration mismatch for 'B' visitors.
+  const [variant, setVariant] = useState<'A' | 'B'>('A');
+  useEffect(() => setVariant(getVariant()), []);
 
   const ctaText = ctaVariants[variant];
 

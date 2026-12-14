@@ -59,7 +59,10 @@ export const COPY = {
       'Scopri come digitalizzare ordini, schede di lavorazione e avanzamento della produzione nella tua serigrafia. Richiedi un’analisi dei tuoi processi.',
     keywords:
       'gestionale serigrafia, automazione serigrafia, gestione ordini serigrafia, software ricamifici, schede di lavorazione digitali, stampa personalizzata',
+    ogImageAlt: 'HumanAIse: automazione per serigrafie e ricamifici. Richiedi un’analisi gratuita dei tuoi processi.',
   },
+  // Visible breadcrumb: same items as the BreadcrumbList JSON-LD in App.tsx.
+  breadcrumb: { home: 'HumanAIse', current: 'Serigrafie e ricamifici' },
   hero: {
     eyebrow: 'Serigrafie, ricamifici e stampa personalizzata',
     title: 'Automatizza gli ordini e la produzione della tua serigrafia',
@@ -157,6 +160,26 @@ export const COPY = {
       {
         question: 'Devo prenotare una chiamata?',
         answer: 'No. Possiamo iniziare e proseguire via email; una chiamata si fa solo se sei tu a preferirla.',
+      },
+    ],
+  },
+  related: {
+    title: 'Approfondisci',
+    links: [
+      {
+        to: '/it/email-automation',
+        label: 'Automazione di email e documenti',
+        text: 'Come trasformiamo le richieste che arrivano via email in dati e documenti pronti.',
+      },
+      {
+        to: '/it/whatsapp-business-automation-cagliari',
+        label: 'Automazione di WhatsApp Business',
+        text: 'Come gestire in modo ordinato le richieste dei clienti che arrivano su WhatsApp.',
+      },
+      {
+        to: '/it#contact',
+        label: 'Contatta HumanAIse',
+        text: 'Preferisci scriverci direttamente? Trovi email e recapiti nella pagina principale.',
       },
     ],
   },

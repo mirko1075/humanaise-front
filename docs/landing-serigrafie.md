@@ -14,9 +14,11 @@ Attivazione del form (solo dopo credenziale HubSpot HumanAIse + test end-to-end)
 - Canonica: `https://humanaise.com/it/soluzioni/serigrafie` (solo italiano).
 - `/soluzioni/serigrafie` e `/<lingua>/soluzioni/serigrafie` reindirizzano lì (client-side).
 - Perché `/it/...` e non `/soluzioni/serigrafie` come da proposta Notion: tutto il sito usa il prefisso lingua, e il prerender (`scripts/prerender.mjs`) ricava `lang` dal primo segmento del path. Senza prefisso l'HTML avrebbe `lang="soluzioni"`.
-- `<head>` prerenderizzato a build: title, description, canonical, hreflang `it` + `x-default` (solo la pagina stessa, prop `languages` aggiunta a `SEO.tsx`), og/twitter, JSON-LD `WebPage`, `Service` (senza prezzi né offerte), `FAQPage`, `BreadcrumbList`.
+- HTML completo prerenderizzato a build (head e body, poi hydration): un crawler senza JavaScript legge H1, sezioni e FAQ. Head: title, description, canonical, hreflang `it` + `x-default` (solo la pagina stessa, prop `languages` aggiunta a `SEO.tsx`), og/twitter con immagine dedicata `public/images/serigrafie-og.png` (rigenerabile con `node scripts/generate-og-serigrafie.mjs`) e relativo alt, JSON-LD `WebPage`, `Service` (senza prezzi né offerte), `FAQPage`, `BreadcrumbList` (stesse voci del breadcrumb visibile, da `COPY.breadcrumb`).
+- Hero non animato: con l'animazione l'H1 prerenderizzato restava a `opacity:0` fino all'esecuzione di JavaScript. Le sezioni sotto la piega restano animate (testo presente nell'HTML, visibile dopo l'hydration).
 - Sitemap: voce singola senza alternate (`singleLanguageRoutes` in `generateSitemap.js`).
-- Link interno: footer, solo quando la lingua è italiano.
+- Link interni verso la landing, solo in italiano (la pagina non ha traduzioni): card nella sezione servizi della home `/it` (il sito non ha una pagina servizi separata) e footer, con anchor "Automazioni per serigrafie e ricamifici". Profondità: 1 clic dalla home.
+- Link in uscita dalla landing (`COPY.related`): automazione email, automazione WhatsApp Business, contatti in home; più il breadcrumb verso `/it`.
 - Dopo il deploy: inviare la sitemap e richiedere l'indicizzazione dell'URL in Search Console. Nessuna garanzia di posizionamento.
 
 ## Flusso del form
