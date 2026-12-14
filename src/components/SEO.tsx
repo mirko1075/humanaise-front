@@ -39,6 +39,9 @@ interface SEOProps {
   ogImage?: string;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
+  // Languages the page really exists in (default: all). A single-language page gets only its own
+  // hreflang, x-default pointing to it, and no og:locale:alternate.
+  languages?: Array<keyof typeof LANGUAGES>;
 }
 
 export function SEO({
@@ -49,7 +52,8 @@ export function SEO({
   author = 'HumanAIse',
   ogImage,
   structuredData,
-  noindex = false
+  noindex = false,
+  languages
 }: SEOProps) {
   const t = useTranslation();
   const { language } = useLanguage();
@@ -65,7 +69,8 @@ export function SEO({
   const seoCanonical = canonical || `${BASE_URL}${currentPath}`;
   const seoOgImage = ogImage ? `${BASE_URL}${ogImage}` : OG_IMAGE;
   const ogLocale = LOCALE_MAP[language] || 'en_US';
-  const alternateLanguages = Object.keys(LANGUAGES) as Array<keyof typeof LANGUAGES>;
+  const alternateLanguages = languages ?? (Object.keys(LANGUAGES) as Array<keyof typeof LANGUAGES>);
+  const defaultLanguage = alternateLanguages.includes('en') ? 'en' : alternateLanguages[0];
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -197,7 +202,7 @@ export function SEO({
           href={`${BASE_URL}/${lang}${routeSuffix}`}
         />
       ))}
-      <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}/en${routeSuffix}`} />
+      <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}/${defaultLanguage}${routeSuffix}`} />
 
       {/* Structured Data */}
       <script type="application/ld+json">

@@ -5,9 +5,12 @@ import { SocialLinks } from './SocialLinks';
 import { ContactInfo } from './ContactInfo';
 import { Copyright } from './Copyright';
 import { useTranslation } from '../../../hooks/useTranslation';
+import { useLanguage } from '../../../hooks/useLanguage';
+import { SERIGRAFIE_PATH } from '../../../constants/verticals/serigrafie';
 
 export function Footer() {
   const t = useTranslation();
+  const { language } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -62,6 +65,16 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
+              {/* Italian-only verticals: linked from the Italian footer only. */}
+              {language === 'it' && (
+                <ul className="space-y-3 mt-6 pt-6 border-t border-primary-800/30">
+                  <li>
+                    <Link to={SERIGRAFIE_PATH} className="text-primary-900 hover:text-white transition-colors duration-200">
+                      Serigrafie e ricamifici
+                    </Link>
+                  </li>
+                </ul>
+              )}
               <ul className="space-y-3 mt-6 pt-6 border-t border-primary-800/30">
                 {legalLinks.map(link => (
                   <li key={link.to}>

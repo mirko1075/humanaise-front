@@ -1,4 +1,4 @@
-import { Routes, Route, useParams } from 'react-router-dom';
+import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
@@ -9,6 +9,8 @@ import { PreventiviEdilizia } from './pages/PreventiviEdilizia';
 import { VoiceAgent } from './pages/VoiceAgent';
 import { WhatsappAutomation } from './pages/WhatsappAutomation';
 import { CostaSmeralda } from './pages/CostaSmeralda';
+import { Serigrafie } from './pages/Serigrafie';
+import { COPY as SERIGRAFIE_COPY, SERIGRAFIE_PATH, SERIGRAFIE_URL } from './constants/verticals/serigrafie';
 import { SEO } from './components/SEO';
 import { LANGUAGES } from './constants/languages';
 import { useLanguage } from './hooks/useLanguage';
@@ -285,6 +287,62 @@ function CostaSmeraldaPage() {
   );
 }
 
+// Italian-only vertical (Notion D11): one canonical URL, /it/soluzioni/serigrafie.
+function SerigrafiePage() {
+  const v = SERIGRAFIE_COPY;
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": v.seo.title,
+      "description": v.seo.description,
+      "url": SERIGRAFIE_URL,
+      "inLanguage": "it",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Analisi e automazione dei processi per serigrafie e ricamifici",
+      "description": "Analisi gratuita dei processi di ordini e produzione per serigrafie, ricamifici e aziende di stampa personalizzata, con eventuale progetto pilota su proposta.",
+      "provider": { "@type": "Organization", "name": "HumanAIse", "url": "https://humanaise.com" },
+      "areaServed": { "@type": "Country", "name": "Italia" },
+      "serviceType": "Business Process Automation",
+      "audience": { "@type": "BusinessAudience", "name": "Serigrafie, ricamifici e aziende di stampa personalizzata" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": v.faq.items.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HumanAIse", "item": "https://humanaise.com/it" },
+        { "@type": "ListItem", "position": 2, "name": "Serigrafie e ricamifici", "item": SERIGRAFIE_URL },
+      ],
+    },
+  ];
+
+  return (
+    <>
+      <SEO
+        title={v.seo.title}
+        description={v.seo.description}
+        keywords={v.seo.keywords}
+        canonical={SERIGRAFIE_URL}
+        languages={['it']}
+        structuredData={structuredData}
+      />
+      <Serigrafie />
+    </>
+  );
+}
+
 function EmailAutomationPage() {
   const { language } = useLanguage();
   const t = useTranslation();
@@ -335,6 +393,9 @@ export default function App() {
         <Route path="/whatsapp-business-automation-cagliari" element={<WhatsappAutomationPage />} />
         <Route path="/email-automation" element={<EmailAutomationPage />} />
         <Route path="/costa-smeralda" element={<CostaSmeraldaPage />} />
+        <Route path={SERIGRAFIE_PATH} element={<SerigrafiePage />} />
+        <Route path="/soluzioni/serigrafie" element={<Navigate to={SERIGRAFIE_PATH} replace />} />
+        <Route path="/:lang/soluzioni/serigrafie" element={<Navigate to={SERIGRAFIE_PATH} replace />} />
         {/* Language-prefixed routes (canonical URLs referenced in the sitemap) */}
         <Route path="/:lang/preventivi-edilizia-cagliari" element={<PreventiviEdiliziaPage />} />
         <Route path="/:lang/preventivi" element={<PreventiviEdiliziaPage />} />

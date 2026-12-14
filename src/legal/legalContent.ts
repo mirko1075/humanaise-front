@@ -159,7 +159,9 @@ const en: LegalContent = {
 const it: LegalContent = {
   privacyPolicy: {
     title: 'Informativa sulla Privacy',
-    lastUpdated: LAST_UPDATED,
+    // Aggiornata per il form di /it/soluzioni/serigrafie: deve coincidere con PRIVACY_VERSION
+    // in src/constants/verticals/serigrafie.ts e api/lead-serigrafie.ts.
+    lastUpdated: '2026-12-14',
     sections: [
       {
         title: 'Titolare del Trattamento',
@@ -215,6 +217,11 @@ const it: LegalContent = {
         title: 'Comunicazione WhatsApp',
         content:
           'Gli utenti possono contattare Humanaise tramite WhatsApp. In tal caso, il numero di telefono e il contenuto del messaggio dell\'utente vengono elaborati per rispondere alla richiesta.\n\nWhatsApp è fornito da Meta Platforms Inc. Il trattamento dei dati può avvenire al di fuori dello Spazio Economico Europeo secondo il framework sulla privacy di Meta.',
+      },
+      {
+        title: 'Richieste di analisi dal sito',
+        content:
+          'Se compili il modulo di richiesta di analisi gratuita (ad esempio nella pagina dedicata a serigrafie e ricamifici) trattiamo i dati che inserisci: nome dell\'azienda, email, e facoltativamente nome del referente, sito web, fascia di dipendenti, lavorazioni svolte, canali e strumenti usati per gli ordini, la criticità descritta e l\'interesse per un progetto pilota. Non chiediamo dati sensibili né allegati: ti chiediamo di non inserirne.\n\nFinalità e base giuridica: usiamo questi dati per rispondere via email alla tua richiesta e preparare l\'analisi, come misura precontrattuale richiesta da te (art. 6.1.b GDPR). Registriamo anche la data della richiesta, la versione di questa informativa e la pagina di provenienza, per documentare la richiesta.\n\nComunicazioni promozionali: la casella dedicata è facoltativa e non preselezionata. Solo se la selezioni ti invieremo comunicazioni promozionali via email (art. 6.1.a GDPR). La risposta alla tua richiesta non dipende da questa scelta e puoi revocare il consenso in qualsiasi momento scrivendo a contact@humanaise.com o con il link presente in ogni comunicazione.\n\nFornitori coinvolti: Vercel (hosting del sito e ricezione del modulo), n8n su server gestito da Humanaise (smistamento della richiesta), HubSpot (CRM, data center UE) e Microsoft 365 (email). Agiscono come responsabili del trattamento per nostro conto.\n\nConservazione: i dati della richiesta sono conservati per un massimo di 24 mesi dall\'ultimo contatto, salvo l\'avvio di un rapporto contrattuale o obblighi di legge.',
       },
       {
         title: 'Finalità del Trattamento',
