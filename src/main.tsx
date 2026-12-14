@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { Analytics } from '@vercel/analytics/react';
 import App from './App';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { captureUtm } from './utils/utm';
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
         <LanguageProvider>
           <App />
         </LanguageProvider>
+        <Analytics />
       </HelmetProvider>
     </BrowserRouter>
   </StrictMode>
