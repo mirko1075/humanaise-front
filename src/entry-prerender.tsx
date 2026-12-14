@@ -1,21 +1,22 @@
-// Build-time only: renders the real app for one URL so react-helmet-async
-// collects that page's <head> tags. Used by scripts/prerender.mjs.
+// Build-time only: renders the real app for one URL, returning the page's body HTML and the
+// <head> tags react-helmet-async collected. Used by scripts/prerender.mjs; the client hydrates it (main.tsx).
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import App from './App';
+import type { Language } from './types/language';
 import { LanguageProvider } from './contexts/LanguageContext';
 
-export function renderHead(url: string): HelmetServerState {
+export function render(url: string, language: Language): { html: string; helmet: HelmetServerState } {
   const context: { helmet?: HelmetServerState } = {};
-  renderToString(
+  const html = renderToString(
     <StaticRouter location={url}>
       <HelmetProvider context={context}>
-        <LanguageProvider>
+        <LanguageProvider initialLanguage={language}>
           <App />
         </LanguageProvider>
       </HelmetProvider>
     </StaticRouter>
   );
-  return context.helmet!;
+  return { html, helmet: context.helmet! };
 }

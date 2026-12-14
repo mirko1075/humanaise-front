@@ -322,8 +322,8 @@ function SerigrafiePage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "HumanAIse", "item": "https://humanaise.com/it" },
-        { "@type": "ListItem", "position": 2, "name": "Serigrafie e ricamifici", "item": SERIGRAFIE_URL },
+        { "@type": "ListItem", "position": 1, "name": v.breadcrumb.home, "item": "https://humanaise.com/it" },
+        { "@type": "ListItem", "position": 2, "name": v.breadcrumb.current, "item": SERIGRAFIE_URL },
       ],
     },
   ];
@@ -335,6 +335,8 @@ function SerigrafiePage() {
         description={v.seo.description}
         keywords={v.seo.keywords}
         canonical={SERIGRAFIE_URL}
+        ogImage="/images/serigrafie-og.png"
+        ogImageAlt={v.seo.ogImageAlt}
         languages={['it']}
         structuredData={structuredData}
       />

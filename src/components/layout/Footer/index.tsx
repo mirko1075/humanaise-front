@@ -70,7 +70,7 @@ export function Footer() {
                 <ul className="space-y-3 mt-6 pt-6 border-t border-primary-800/30">
                   <li>
                     <Link to={SERIGRAFIE_PATH} className="text-primary-900 hover:text-white transition-colors duration-200">
-                      Serigrafie e ricamifici
+                      Automazioni per serigrafie e ricamifici
                     </Link>
                   </li>
                 </ul>

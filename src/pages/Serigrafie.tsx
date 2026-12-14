@@ -1,6 +1,7 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { AlertCircle, CheckCircle, ClipboardList, Inbox, Activity, Receipt, Mail } from 'lucide-react';
+import { AlertCircle, CheckCircle, ClipboardList, Inbox, Activity, Receipt, Mail, ArrowRight } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Button } from '../components/ui/Button';
@@ -12,7 +13,7 @@ import { CONTACT_INFO } from '../constants/contact';
 // HubSpot HumanAIse credential is in n8n and the end-to-end test passes. Turn on with
 // VITE_SERIGRAFIE_FORM_ENABLED=true (build) and SERIGRAFIE_FORM_ENABLED=true (api/lead-serigrafie).
 const FORM_ENABLED = import.meta.env.VITE_SERIGRAFIE_FORM_ENABLED === 'true';
-import { fadeInUp, staggerContainer, staggerItem, scrollViewport } from '../utils/animations';
+import { staggerContainer, staggerItem, scrollViewport } from '../utils/animations';
 
 const SOLUTION_ICONS = [Inbox, ClipboardList, Activity, Receipt];
 
@@ -31,7 +32,17 @@ export function Serigrafie() {
         <div className="absolute top-1/3 -left-32 w-80 h-80 bg-blue-500/10 rounded-full blur-[100px]" aria-hidden="true" />
         <div className="absolute bottom-1/4 -right-32 w-80 h-80 bg-indigo-500/10 rounded-full blur-[100px]" aria-hidden="true" />
         <Container className="relative z-10">
-          <motion.div className="max-w-3xl mx-auto text-center" variants={fadeInUp} initial="hidden" animate="visible">
+          {/* Static, not animated: the prerendered H1 must be visible before JavaScript runs (SEO, LCP). */}
+          <div className="max-w-3xl mx-auto text-center">
+            <nav aria-label="Percorso" className="mb-6 text-sm text-primary-300">
+              <ol className="flex justify-center gap-2">
+                <li>
+                  <Link to="/it" className="underline hover:text-white">{COPY.breadcrumb.home}</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">{COPY.breadcrumb.current}</li>
+              </ol>
+            </nav>
             <p className="text-sm font-semibold uppercase tracking-wider text-secondary-400 mb-4">{COPY.hero.eyebrow}</p>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">{COPY.hero.title}</h1>
             <p className="text-xl text-primary-200 mb-8">{COPY.hero.subtitle}</p>
@@ -39,7 +50,7 @@ export function Serigrafie() {
               {COPY.hero.cta}
             </Button>
             <p className="text-sm text-primary-300 mt-4">{COPY.hero.microcopy}</p>
-          </motion.div>
+          </div>
         </Container>
       </section>
 
@@ -149,6 +160,31 @@ export function Serigrafie() {
                 <p className="mt-3 text-primary-200">{item.answer}</p>
               </details>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Approfondimenti: link interni verso pagine pertinenti */}
+      <section className="py-16 bg-primary-900" aria-labelledby="related-title">
+        <Container>
+          <div className="max-w-4xl mx-auto">
+            <h2 id="related-title" className="text-2xl font-bold text-white text-center mb-8">{COPY.related.title}</h2>
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {COPY.related.links.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="group flex h-full flex-col p-5 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] transition-colors"
+                  >
+                    <span className="flex items-center justify-between gap-2 font-semibold text-white">
+                      {link.label}
+                      <ArrowRight className="w-4 h-4 text-blue-300 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                    <span className="mt-2 text-sm text-primary-200">{link.text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
