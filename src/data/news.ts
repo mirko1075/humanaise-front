@@ -873,6 +873,200 @@ Ce n'est pas une démo. C'est en ligne sur ce site. Vous pouvez l'essayer mainte
       },
     },
   },
+  {
+    id: 'humanaise-dev-autopilot',
+    date: '2026-10-23',
+    client: {
+      name: 'Humanaise',
+      website: 'https://humanaise.com',
+    },
+    translations: {
+      en: {
+        title: 'Our development autopilot: from ticket to pull request, with a human at the wheel',
+        metrics: [
+          {
+            label: 'Tickets in one afternoon',
+            value: '8',
+            detail: 'Worked in parallel on a real backlog, measured on 23 October',
+          },
+          {
+            label: 'Cost per ticket',
+            value: '$5.30 → ~$2',
+            detail: 'Measured on the first run; estimate with the current setup',
+          },
+          {
+            label: 'Daily spending cap',
+            value: '~€10',
+            detail: 'Past the cap, no new work starts',
+          },
+        ],
+        content: `In October 2026, Humanaise put into production an autopilot for its own software development: an agent that picks up tickets, prepares the code and opens the pull request, while people keep every decision that matters.
+
+The challenge was clear:
+
+• Repetitive tickets and reviews take time away from design work
+• Automation without control is a risk nobody wants to take
+• AI costs must be predictable, not a surprise at the end of the month
+
+How it works:
+
+• A ticket marked as ready is picked up automatically
+• The agent works on an isolated copy of the code, so nothing else is disturbed
+• Every question or confirmation reaches the right person on Slack, in one thread per ticket
+• When someone replies, the work resumes on its own, even days later
+• Review comments and ticket answers become new work, with no manual hand-off
+
+Key choices:
+
+• Every write (commit, pull request, merge) needs a human OK
+• Adjustable autonomy: it can open the pull request on its own, but it never merges
+• Different models for different jobs: reading, writing code, deep analysis
+• Per-turn and daily spending caps
+• Monitoring tasks (new tickets, open pull requests) use plain APIs, with no AI cost
+
+The same principle we apply to our clients' processes: automate the repetitive part, keep people in charge of the decisions.`,
+        tags: ['AI', 'Automation', 'Software Development'],
+      },
+      it: {
+        title: 'Il nostro autopilot di sviluppo: dal ticket alla pull request, con l’umano al posto di guida',
+        metrics: [
+          {
+            label: 'Ticket in un pomeriggio',
+            value: '8',
+            detail: 'Lavorati in parallelo su un backlog reale, misurato il 23 ottobre',
+          },
+          {
+            label: 'Costo per ticket',
+            value: '5,30 $ → ~2 $',
+            detail: 'Misurato alla prima prova; stima con la configurazione attuale',
+          },
+          {
+            label: 'Tetto di spesa giornaliero',
+            value: '~10 €',
+            detail: 'Oltre il tetto non parte nessun nuovo lavoro',
+          },
+        ],
+        content: `A ottobre 2026 Humanaise ha messo in produzione un autopilot per il proprio sviluppo software: un agente che prende in carico i ticket, prepara il codice e apre la pull request, mentre le persone mantengono ogni decisione che conta.
+
+La sfida era chiara:
+
+• Ticket e review ripetitivi tolgono tempo al lavoro di progettazione
+• Un'automazione senza controllo è un rischio che nessuno vuole correre
+• I costi dell'AI devono essere prevedibili, non una sorpresa a fine mese
+
+Come funziona:
+
+• Un ticket segnato come pronto viene preso in carico in automatico
+• L'agente lavora su una copia isolata del codice, senza disturbare nient'altro
+• Ogni domanda o conferma arriva alla persona giusta su Slack, in un thread per ticket
+• Quando qualcuno risponde, il lavoro riprende da solo, anche dopo giorni
+• I commenti di review e le risposte sul ticket diventano nuovo lavoro, senza passaggi manuali
+
+Scelte chiave:
+
+• Ogni scrittura (commit, pull request, merge) richiede il via libera di una persona
+• Autonomia regolabile: può aprire la pull request da solo, ma non fa mai il merge
+• Modelli diversi per compiti diversi: lettura, scrittura del codice, analisi approfondita
+• Tetti di spesa per singolo turno e giornalieri
+• I controlli periodici (ticket nuovi, pull request aperte) usano API semplici, senza costi AI
+
+È lo stesso principio che applichiamo ai processi dei nostri clienti: automatizzare la parte ripetitiva, lasciare alle persone le decisioni.`,
+        tags: ['AI', 'Automazione', 'Sviluppo software'],
+      },
+      es: {
+        title: 'Nuestro piloto automático de desarrollo: del ticket a la pull request, con una persona al volante',
+        metrics: [
+          {
+            label: 'Tickets en una tarde',
+            value: '8',
+            detail: 'Trabajados en paralelo sobre un backlog real, medido el 23 de octubre',
+          },
+          {
+            label: 'Coste por ticket',
+            value: '5,30 $ → ~2 $',
+            detail: 'Medido en la primera prueba; estimación con la configuración actual',
+          },
+          {
+            label: 'Límite de gasto diario',
+            value: '~10 €',
+            detail: 'Superado el límite, no arranca ningún trabajo nuevo',
+          },
+        ],
+        content: `En octubre de 2026, Humanaise puso en producción un piloto automático para su propio desarrollo de software: un agente que se hace cargo de los tickets, prepara el código y abre la pull request, mientras las personas conservan cada decisión importante.
+
+El reto era claro:
+
+• Los tickets y revisiones repetitivos quitan tiempo al trabajo de diseño
+• Una automatización sin control es un riesgo que nadie quiere asumir
+• Los costes de la IA deben ser predecibles, no una sorpresa a fin de mes
+
+Cómo funciona:
+
+• Un ticket marcado como listo se asume automáticamente
+• El agente trabaja sobre una copia aislada del código, sin molestar a nada más
+• Cada pregunta o confirmación llega a la persona adecuada por Slack, en un hilo por ticket
+• Cuando alguien responde, el trabajo se reanuda solo, incluso días después
+• Los comentarios de revisión y las respuestas en el ticket se convierten en trabajo nuevo, sin traspasos manuales
+
+Decisiones clave:
+
+• Toda escritura (commit, pull request, merge) requiere el visto bueno de una persona
+• Autonomía ajustable: puede abrir la pull request por su cuenta, pero nunca hace el merge
+• Modelos distintos para tareas distintas: lectura, escritura de código, análisis profundo
+• Límites de gasto por turno y diarios
+• Los controles periódicos (tickets nuevos, pull requests abiertas) usan APIs sencillas, sin coste de IA
+
+Es el mismo principio que aplicamos a los procesos de nuestros clientes: automatizar la parte repetitiva y dejar las decisiones en manos de las personas.`,
+        tags: ['IA', 'Automatización', 'Desarrollo de software'],
+      },
+      fr: {
+        title: 'Notre pilote automatique de développement : du ticket à la pull request, avec un humain au volant',
+        metrics: [
+          {
+            label: 'Tickets en un après-midi',
+            value: '8',
+            detail: 'Traités en parallèle sur un backlog réel, mesuré le 23 octobre',
+          },
+          {
+            label: 'Coût par ticket',
+            value: '5,30 $ → ~2 $',
+            detail: 'Mesuré lors du premier essai ; estimation avec la configuration actuelle',
+          },
+          {
+            label: 'Plafond de dépense quotidien',
+            value: '~10 €',
+            detail: 'Au-delà du plafond, aucun nouveau travail ne démarre',
+          },
+        ],
+        content: `En octobre 2026, Humanaise a mis en production un pilote automatique pour son propre développement logiciel : un agent qui prend en charge les tickets, prépare le code et ouvre la pull request, pendant que les personnes gardent chaque décision importante.
+
+Le défi était clair :
+
+• Les tickets et revues répétitifs prennent du temps sur le travail de conception
+• Une automatisation sans contrôle est un risque que personne ne veut prendre
+• Les coûts de l'IA doivent être prévisibles, pas une surprise en fin de mois
+
+Comment ça fonctionne :
+
+• Un ticket marqué comme prêt est pris en charge automatiquement
+• L'agent travaille sur une copie isolée du code, sans perturber le reste
+• Chaque question ou confirmation parvient à la bonne personne sur Slack, dans un fil par ticket
+• Quand quelqu'un répond, le travail reprend tout seul, même des jours plus tard
+• Les commentaires de revue et les réponses sur le ticket deviennent du nouveau travail, sans passation manuelle
+
+Choix clés :
+
+• Toute écriture (commit, pull request, merge) nécessite l'accord d'une personne
+• Autonomie réglable : il peut ouvrir la pull request seul, mais ne fait jamais le merge
+• Des modèles différents selon les tâches : lecture, écriture de code, analyse approfondie
+• Plafonds de dépense par tour et quotidiens
+• Les contrôles périodiques (nouveaux tickets, pull requests ouvertes) utilisent de simples API, sans coût d'IA
+
+C'est le même principe que nous appliquons aux processus de nos clients : automatiser la partie répétitive, laisser les décisions aux personnes.`,
+        tags: ['IA', 'Automatisation', 'Développement logiciel'],
+      },
+    },
+  },
 ];
 
 export default newsData;
