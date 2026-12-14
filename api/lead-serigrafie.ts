@@ -133,6 +133,8 @@ export function buildPayload(data: Lead, now: Date, origin: string | null) {
 
 // ponytail: no rate limit / captcha, like api/contact.ts; honeypot + timing + validation + secret. Add Turnstile if spam gets through.
 export async function POST(request: Request): Promise<Response> {
+  // Off until the HubSpot HumanAIse credential and the end-to-end test are done: refuse, never fake success.
+  if (process.env.SERIGRAFIE_FORM_ENABLED !== 'true') return Response.json({ ok: false, error: 'form_disabled' }, { status: 503 });
   const secret = process.env.FORM_WEBHOOK_SECRET;
   if (!secret) return Response.json({ ok: false }, { status: 500 });
 

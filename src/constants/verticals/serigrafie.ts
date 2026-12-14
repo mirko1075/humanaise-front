@@ -174,5 +174,10 @@ export const COPY = {
     marketingLabel: 'Acconsento a ricevere comunicazioni promozionali da HumanAIse via email.',
     marketingHint: 'Facoltativo: la risposta alla tua richiesta non dipende da questa scelta.',
     noAttachments: 'Non inserire dati sensibili né dati dei tuoi clienti.',
+    disabled: {
+      title: 'Il modulo sarà attivo a breve',
+      text: 'Stiamo completando la configurazione del modulo di richiesta. Nel frattempo puoi scriverci a',
+      after: 'raccontandoci come lavorate oggi: ti risponderemo via email.',
+    },
   },
 } as const;

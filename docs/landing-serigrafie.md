@@ -1,7 +1,13 @@
 # Landing serigrafie e ricamifici
 
 Decisione D11 (Notion, Printing Industry Discovery — PrintFlow, pagina "04 — Landing SEO e lead capture").
-Stato: pronta in branch, **non pubblicata**. Il form funziona end-to-end solo dopo i passi di go-live sotto.
+Strategia di rilascio (Mirko, 14/12/2026): la pagina si pubblica subito, il form si attiva dopo.
+Finché il form è spento la sezione mostra "Il modulo sarà attivo a breve" con l'email `info@humanaise.com`, e `api/lead-serigrafie` risponde 503 senza chiamare n8n.
+
+Attivazione del form (solo dopo credenziale HubSpot HumanAIse + test end-to-end):
+- Vercel env `VITE_SERIGRAFIE_FORM_ENABLED=true` (build: mostra il form) e `SERIGRAFIE_FORM_ENABLED=true` (funzione: accetta invii), poi redeploy.
+- Pubblicare il workflow n8n `MARcGADPd645Jkls`.
+- Per il test end-to-end attivare le due variabili solo nell'ambiente Preview.
 
 ## URL e SEO
 
@@ -66,7 +72,7 @@ Consenso marketing: registrato nella nota e nella notifica, **nessuna iscrizione
 2. Vercel: nessuna nuova variabile obbligatoria (riusa `FORM_WEBHOOK_SECRET`). Opzionale `SERIGRAFIE_WEBHOOK_URL` per puntare a un altro webhook.
 3. n8n: env `HUMANAISE_NOTIFY_ENABLED`, `HUMANAISE_MAIL_SENDER`, `HUMANAISE_LEADS_NOTIFY_TO` già usati da altri workflow. Lasciare `confirmationEnabled=false` finché il testo della conferma non è approvato.
 4. Approvare la sezione privacy "Richieste di analisi dal sito" (base giuridica, fornitori, conservazione 24 mesi).
-5. Test end-to-end su un deploy di preview con un indirizzo sintetico, poi pubblicare il workflow e fare merge.
+5. Test end-to-end su un deploy di preview (variabili attive solo in Preview) con un indirizzo sintetico, poi pubblicare il workflow e attivare le variabili in Production.
 
 ## Test
 
@@ -78,5 +84,5 @@ Consenso marketing: registrato nella nota e nella notifica, **nessuna iscrizione
 ## Rollback
 
 - Sito: revert del merge commit su `master` (Vercel ridistribuisce). Nessuna migrazione.
-- n8n: spubblicare il workflow `MARcGADPd645Jkls` (il form torna a mostrare l'errore, nessun dato perso lato sito).
+- Solo form: togliere le due variabili `*SERIGRAFIE_FORM_ENABLED` e ridistribuire; spubblicare il workflow `MARcGADPd645Jkls`.
 - HubSpot: i contatti creati hanno `origine_commerciale = sito_web` e una nota "landing serigrafie".

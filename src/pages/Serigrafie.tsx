@@ -6,6 +6,12 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { Button } from '../components/ui/Button';
 import { SerigrafieLeadForm } from '../components/sections/SerigrafieLeadForm';
 import { COPY } from '../constants/verticals/serigrafie';
+import { CONTACT_INFO } from '../constants/contact';
+
+// Form publication is separate from page publication (Mirko, 14/12/2026): the form stays off until the
+// HubSpot HumanAIse credential is in n8n and the end-to-end test passes. Turn on with
+// VITE_SERIGRAFIE_FORM_ENABLED=true (build) and SERIGRAFIE_FORM_ENABLED=true (api/lead-serigrafie).
+const FORM_ENABLED = import.meta.env.VITE_SERIGRAFIE_FORM_ENABLED === 'true';
 import { fadeInUp, staggerContainer, staggerItem, scrollViewport } from '../utils/animations';
 
 const SOLUTION_ICONS = [Inbox, ClipboardList, Activity, Receipt];
@@ -156,7 +162,20 @@ export function Serigrafie() {
               <p className="text-xl text-primary-200">{COPY.form.subtitle}</p>
             </div>
             <div className="bg-white/[0.04] border border-white/[0.1] rounded-2xl p-6 sm:p-8">
-              <SerigrafieLeadForm />
+              {FORM_ENABLED ? (
+                <SerigrafieLeadForm />
+              ) : (
+                <div className="text-center py-6">
+                  <h3 className="text-xl font-semibold text-white mb-3">{COPY.form.disabled.title}</h3>
+                  <p className="text-primary-200">
+                    {COPY.form.disabled.text}{' '}
+                    <a href={`mailto:${CONTACT_INFO.email}`} className="underline text-blue-300 hover:text-white">
+                      {CONTACT_INFO.email}
+                    </a>{' '}
+                    {COPY.form.disabled.after}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </Container>

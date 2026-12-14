@@ -95,6 +95,13 @@ globalThis.fetch = (async (url: string, init: RequestInit) => {
 const req = (body: unknown) =>
   new Request('https://humanaise.com/api/lead-serigrafie', { method: 'POST', body: JSON.stringify(body), headers: { origin: 'https://humanaise.com' } });
 
+// Form switched off (default): 503, n8n never called, even with a valid payload
+delete process.env.SERIGRAFIE_FORM_ENABLED;
+process.env.FORM_WEBHOOK_SECRET = 'test-secret';
+assert.equal((await POST(req(ok))).status, 503);
+assert.equal(calls.length, 0);
+process.env.SERIGRAFIE_FORM_ENABLED = 'true';
+
 delete process.env.FORM_WEBHOOK_SECRET;
 assert.equal((await POST(req(ok))).status, 500); // no secret configured: refuse, never call n8n
 assert.equal(calls.length, 0);
