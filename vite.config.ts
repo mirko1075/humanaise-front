@@ -9,7 +9,7 @@ export default defineConfig({
       test: /\.(jpe?g|png|gif|webp|svg)$/i,
       includePublic: true,
       // Brand Kit PNGs ship as generated: quality-80 quantisation bands the logo gradients.
-      exclude: /^(og-image|icon-\d+|apple-touch-icon)\.png$/,
+      exclude: /^(og-image|icon-\d+|apple-touch-icon|signature-logo)\.png$/,
       logStats: true,
       ansiColors: true,
       svg: {
