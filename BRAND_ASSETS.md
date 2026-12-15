@@ -3,7 +3,7 @@
 The HumanAIse logo, icons and social images in this repo are **copies** of the official Brand Kit. Do not edit or regenerate them here. Change the kit in `humanaise-marketing/brand/` (single source of truth for the visual identity), then copy the files again and update this file.
 
 - Brand Kit version: **2.0.0**
-- Source: `mirko1075/humanaise-marketing`, folder `brand/`, commit **`8925a087a0f63e6fdc61cbe8d04c682275da6557`** on branch `feat/email-signature-logo` (PR #9). Replace it with the merge commit on `main` before merging. Every file copied earlier from `2e55605` (merge of PR #3) is byte-identical at this commit.
+- Source: `mirko1075/humanaise-marketing`, folder `brand/`, commit **`9eb4597fbb19733b227ed882d83b58765e60e818`** on `main` (merge of PR #9, 2026-12-15). Every file copied earlier from `2e55605` (merge of PR #3) is byte-identical at this commit.
 - Kit manifest: `brand/MANIFEST.sha256` at that commit. Each hash below must match it.
 - The 2.0.0 master received final approval on 2026-12-09. The trademark clearance search is still open: nothing here states that the mark is verified or registrable.
 
