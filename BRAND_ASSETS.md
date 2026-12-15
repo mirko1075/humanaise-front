@@ -3,7 +3,7 @@
 The HumanAIse logo, icons and social images in this repo are **copies** of the official Brand Kit. Do not edit or regenerate them here. Change the kit in `humanaise-marketing/brand/` (single source of truth for the visual identity), then copy the files again and update this file.
 
 - Brand Kit version: **2.0.0**
-- Source: `mirko1075/humanaise-marketing`, folder `brand/`, commit **`2e55605278f6d8da6dae24c188dd989f0d813935`** on `main` (merge of PR #3, 2026-12-09).
+- Source: `mirko1075/humanaise-marketing`, folder `brand/`, commit **`9eb4597fbb19733b227ed882d83b58765e60e818`** on `main` (merge of PR #9, 2026-12-15). Every file copied earlier from `2e55605` (merge of PR #3) is byte-identical at this commit.
 - Kit manifest: `brand/MANIFEST.sha256` at that commit. Each hash below must match it.
 - The 2.0.0 master received final approval on 2026-12-09. The trademark clearance search is still open: nothing here states that the mark is verified or registrable.
 
@@ -20,6 +20,11 @@ This table lists every brand file shipped by this repo. "Served" is what the bui
 | `public/icon-192.png` | `brand/icons/icon-192.png` | `3bab7de1375ac93a3978dc923700fe218a8180a63831caf8a7bff792db93a188` | same file |
 | `public/icon-512.png` | `brand/icons/icon-512.png` | `4f4e8c93f0a277b2454abfdfa06e7d5929c9484e612f2ac7e9bf5bf05e252c8e` | same file |
 | `public/og-image.png` | `brand/social/og-image.png` | `37f622db9b21e1524a26316cd70bd372bdd841174e170df037545ecb3f3bc237` | same file |
+| `public/email/signature-logo.png` | `brand/email/signature-logo.png` | `0e8818bada5760a28ea2f9bbb7726d32c6fcf3cfeb1e5fc8be0a5a4fc0db0caf` | same file |
+
+## Email signature logo
+
+`public/email/signature-logo.png` is served at `https://humanaise.com/email/signature-logo.png` and linked from the HumanAIse email signature. Every email already sent points to that URL. Do not move, rename or delete the file. If the kit changes it, overwrite it at the same path.
 
 ## Colour tokens
 
@@ -48,6 +53,6 @@ done
 
 ## Merge order
 
-1. Merge the kit PR (`humanaise-marketing#3`).
+1. Merge the kit PR (`humanaise-marketing#9`; for the first kit copy it was `#3`).
 2. On this branch, set the source commit above to the merge commit on `main`, run Verify, and commit.
 3. Merge this PR. A merge to `master` deploys to production through Vercel.
