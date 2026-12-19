@@ -6,6 +6,7 @@ import { ContactInfo } from './ContactInfo';
 import { Copyright } from './Copyright';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useLanguage } from '../../../hooks/useLanguage';
+import { MANIFESTO } from '../../../constants/manifesto';
 import { SERIGRAFIE_PATH } from '../../../constants/verticals/serigrafie';
 
 export function Footer() {
@@ -53,6 +54,11 @@ export function Footer() {
           <FooterSection title={t.footer.quickLinks}>
             <nav>
               <ul className="space-y-3">
+                <li>
+                  <Link to={`/${language}/manifesto`} className="text-primary-900 hover:text-white transition-colors duration-200">
+                    {MANIFESTO[language].label}
+                  </Link>
+                </li>
                 {quickLinks.map(link => (
                   <li key={link.hash}>
                     <a
