@@ -196,6 +196,8 @@ export interface Translation {
       timeline: string;
       phone: string;
       whatsapp: string;
+      /** Prefilled WhatsApp text: the assistant uses it to know the visitor comes from this site. */
+      whatsappMessage: string;
       location: string;
       placeholders: {
         name: string;

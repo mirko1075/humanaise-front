@@ -274,6 +274,7 @@ export const es: Translation = {
       },
       phone: "Teléfono",
       whatsapp: "WhatsApp",
+      whatsappMessage: "¡Hola! Escribo desde la web de HumanAIse",
       location: "Ubicación",
       submit: "Enviar Solicitud",
       successTitle: "¡Solicitud Enviada!",

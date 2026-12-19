@@ -270,6 +270,7 @@ export const en: Translation = {
       },
       phone: "Phone",
       whatsapp: "WhatsApp",
+      whatsappMessage: "Hi, I'm writing from the HumanAIse website",
       location: "Location",
       submit: "Send Request",
       successTitle: "Request Sent!",

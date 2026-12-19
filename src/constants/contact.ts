@@ -18,6 +18,9 @@ export const CONTACT_INFO = {
   },
 } as const;
 
+export const whatsappLink = (message: string) =>
+  `${CONTACT_INFO.whatsappUrl}?text=${encodeURIComponent(message)}`;
+
 export const CONTACT_FORM_FIELDS = [
   {
     id: "name",
