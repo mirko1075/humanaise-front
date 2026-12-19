@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../hooks/useLanguage';
 import { LANGUAGES } from '../../constants/languages';
 import { Globe } from 'lucide-react';
@@ -7,6 +8,8 @@ import type { Language } from '../../types/language';
 export function LanguageSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
   const { language, setLanguage } = useLanguage();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,6 +25,9 @@ export function LanguageSwitcher() {
 
   const handleLanguageSelect = (lang: Language) => {
     setLanguage(lang);
+    if (/^\/(?:[a-z]{2}\/)?manifesto\/?$/.test(pathname)) {
+      navigate(`/${lang}/manifesto`);
+    }
     setIsOpen(false);
   };
 
