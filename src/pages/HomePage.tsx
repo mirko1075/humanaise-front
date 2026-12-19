@@ -1,6 +1,7 @@
 import { SEO } from '../components/SEO';
 import { Hero } from '../components/sections/Hero';
 import { ProblemSection } from '../components/sections/ProblemSection';
+import { ManifestoTeaser } from './Manifesto';
 import { VisionSection } from '../components/sections/VisionSection';
 import { Services } from '../components/sections/Services';
 import { SectorsSection } from '../components/sections/SectorsSection';
@@ -28,6 +29,7 @@ export function HomePage() {
       <Hero />
       <ProblemSection />
       <VisionSection />
+      <ManifestoTeaser />
       <Services />
       <SectorsSection />
       <WhatWeAutomate />

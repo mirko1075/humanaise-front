@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { ManifestoPage } from './pages/Manifesto';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsOfService } from './pages/TermsOfService';
@@ -378,12 +379,19 @@ function LangHomePage() {
   return lang && lang in LANGUAGES ? <HomePage /> : <NotFoundPage />;
 }
 
+function LocalizedManifestoPage() {
+  const { lang } = useParams();
+  return lang && lang in LANGUAGES ? <ManifestoPage /> : <NotFoundPage />;
+}
+
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/:lang" element={<LangHomePage />} />
+        <Route path="/manifesto" element={<ManifestoPage />} />
+        <Route path="/:lang/manifesto" element={<LocalizedManifestoPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/cookies" element={<CookiePolicyPage />} />
