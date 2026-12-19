@@ -1,8 +1,10 @@
 import React from 'react';
 import { Mail, Phone, MessageCircle } from 'lucide-react';
-import { CONTACT_INFO } from '../../../constants/contact';
+import { CONTACT_INFO, whatsappLink } from '../../../constants/contact';
+import { useTranslation } from '../../../hooks/useTranslation';
 
 export function ContactInfo() {
+  const t = useTranslation();
   return (
     <div className="space-y-3">
       <a
@@ -20,7 +22,7 @@ export function ContactInfo() {
         <span>{CONTACT_INFO.phone}</span>
       </a>
       <a
-        href={CONTACT_INFO.whatsappUrl}
+        href={whatsappLink(t.contact.form.whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center text-primary-900 hover:text-white transition-colors duration-200"

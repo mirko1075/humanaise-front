@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Container } from '../ui/Container';
 import { Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { CONTACT_INFO, CONTACT_FORM_FIELDS } from '../../constants/contact';
+import { CONTACT_INFO, CONTACT_FORM_FIELDS, whatsappLink } from '../../constants/contact';
 import { useTranslation } from '../../hooks/useTranslation';
 import { fadeInUp, scrollViewport } from '../../utils/animations';
 import { trackEvent } from '../../utils/tracking';
@@ -131,7 +131,7 @@ export function Contact() {
               <div>
                 <h3 className="text-lg font-semibold text-white">{t.contact.form.whatsapp}</h3>
                 <a
-                  href={CONTACT_INFO.whatsappUrl}
+                  href={whatsappLink(t.contact.form.whatsappMessage)}
                   target="_blank"
                   rel="noreferrer"
                   className="text-primary-200 hover:text-white transition-colors"
