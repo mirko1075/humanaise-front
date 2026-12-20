@@ -279,7 +279,7 @@ function CostaSmeraldaPage() {
         description={v.seo.description}
         keywords={v.seo.keywords}
         canonical={`https://humanaise.com/${language}/costa-smeralda`}
-        ogImage="/images/costa-smeralda-og.png"
+        ogImage={`/images/costa-smeralda-og-${language}.png`}
         structuredData={structuredData}
       />
       <CostaSmeralda />
