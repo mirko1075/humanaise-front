@@ -2,7 +2,7 @@ import fs from "fs";
 
 const baseUrl = "https://humanaise.com";
 const languages = ["en", "it", "es", "fr"];
-const staticRoutes = ["", "/privacy-policy", "/terms-of-service", "/cookies", "/email-automation", "/preventivi-edilizia-cagliari", "/voice-agent-cagliari", "/whatsapp-business-automation-cagliari", "/costa-smeralda"];
+const staticRoutes = ["", "/manifesto", "/privacy-policy", "/terms-of-service", "/cookies", "/email-automation", "/preventivi-edilizia-cagliari", "/voice-agent-cagliari", "/whatsapp-business-automation-cagliari", "/costa-smeralda"];
 
 // Pages that exist in one language only: listed once, with no alternates.
 const singleLanguageRoutes = [{ path: "/it/soluzioni/serigrafie", priority: "0.8", changefreq: "weekly" }];
@@ -32,6 +32,7 @@ function languageAlternates(route) {
 
 function getRoutePriority(route) {
   if (route === "") return "1.0";
+  if (route === "/manifesto") return "0.7";
   if (["/email-automation", "/preventivi-edilizia-cagliari", "/voice-agent-cagliari", "/whatsapp-business-automation-cagliari", "/costa-smeralda"].includes(route)) return "0.8";
   return "0.3";
 }
